@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.egg-info/
+.pytest_cache/
+config.toml
+# real routes and activities can give away where someone lives
+*.gpx
+*.fit
+*.tcx
+*.zip
+build/
+dist/
+*.ico

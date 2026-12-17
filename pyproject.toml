@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "route-pacing-planner"
+version = "0.1.0"
+license = {file = "LICENSE"}
+description = "Pacing plans for long trail routes from a GPX file and recent runs"
+requires-python = ">=3.10"
+dependencies = [
+  "gpxpy>=1.6",
+  "fitdecode>=0.10",
+  "pystray>=0.19",
+  "Pillow>=10",
+  "tomli>=2.0; python_version < '3.11'",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+build = ["pyinstaller>=6"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

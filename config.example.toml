@@ -1,0 +1,3 @@
+# Optional. Copy to config.toml to change the starting values.
+fade_percent_per_km = 0.5
+split_km = 10
