@@ -166,10 +166,9 @@ class App:
         self.stop_entry = ttk.Entry(edit, width=7)
         self.stop_entry.pack(side="left", padx=4)
         self.climb_label = ttk.Label(edit, text="climb (m)")
-        self.climb_label.pack(side="left", padx=(8, 0))
-        self.climb_entry = ttk.Entry(edit, width=7, state="disabled")
-        self.climb_entry.pack(side="left", padx=4)
-        ttk.Button(edit, text="Apply", command=self.apply_row).pack(side="left", padx=4)
+        self.climb_entry = ttk.Entry(edit, width=7)
+        self.apply_button = ttk.Button(edit, text="Apply", command=self.apply_row)
+        self.apply_button.pack(side="left", padx=4)     # the climb box goes before this when needed
         for entry in (self.stop_entry, self.climb_entry):
             entry.bind("<Return>", lambda _: self.apply_row())
         self.summary = ttk.Label(bottom, text="", font=("TkDefaultFont", 11, "bold"))
@@ -300,7 +299,16 @@ class App:
 
         if self._guard(load):
             self.split_route()
-        self.climb_entry.configure(state="normal" if self.route and not self.route.has_elevation else "disabled")
+        self._show_climb_box(bool(self.route) and not self.route.has_elevation)
+
+    def _show_climb_box(self, needed):
+        """Only a route without heights needs climb typed in; otherwise the box is clutter."""
+        if needed:
+            self.climb_label.pack(side="left", padx=(8, 0), before=self.apply_button)
+            self.climb_entry.pack(side="left", padx=4, before=self.apply_button)
+        else:
+            self.climb_label.pack_forget()
+            self.climb_entry.pack_forget()
 
     def split_route(self):
         if not self.route:
