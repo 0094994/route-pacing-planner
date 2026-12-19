@@ -28,7 +28,15 @@ organiser's published figures.
 
 | Route | km | miles | Climb m | Descent m | Segments |
 |---|---|---|---|---|---|
-| [HM30 2026 wypts](HM30%202026%20wypts.gpx) | 51.1 | 31.7 | 642 | 636 | 6 |\n| [Lyke Wake Challenge Wypts](Lyke%20Wake%20Challenge%20Wypts.gpx) | 63.5 | 39.4 | 1,091 | 1,098 | 8 |\n| [Lamplighter 40 Wypts](Lamplighter%2040%20Wypts.gpx) | 65.8 | 40.9 | 1,453 | 1,456 | 17 |\n| [Round Rotherham Wypts](Round%20Rotherham%20Wypts.gpx) | 81.8 | 50.8 | 742 | 742 | 8 |\n| [HM55 with wypts](HM55%20with%20wypts.gpx) | 86.2 | 53.6 | 1,825 | 1,854 | 11 |\n| [HM60 with Wypts](HM60%20with%20Wypts.gpx) | 102.2 | 63.5 | 2,047 | 2,112 | 14 |\n| [HM110 Usual Wypts](HM110%20Usual%20Wypts.gpx) | 176.7 | 109.8 | 3,292 | 3,256 | 26 |\n| [HM110 2027 wypts](HM110%202027%20wypts.gpx) | 180.2 | 112.0 | 3,312 | 3,346 | 23 |\n| [Hardmoors 160 Wypts](Hardmoors%20160%20Wypts.gpx) | 252.4 | 156.8 | 4,242 | 4,471 | 30 |
+| [HM30 2026 wypts](HM30%202026%20wypts.gpx) | 51.1 | 31.7 | 642 | 636 | 6 |
+| [Lyke Wake Challenge Wypts](Lyke%20Wake%20Challenge%20Wypts.gpx) | 63.5 | 39.4 | 1,091 | 1,098 | 8 |
+| [Lamplighter 40 Wypts](Lamplighter%2040%20Wypts.gpx) | 65.8 | 40.9 | 1,453 | 1,456 | 17 |
+| [Round Rotherham Wypts](Round%20Rotherham%20Wypts.gpx) | 81.8 | 50.8 | 742 | 742 | 8 |
+| [HM55 with wypts](HM55%20with%20wypts.gpx) | 86.2 | 53.6 | 1,825 | 1,854 | 11 |
+| [HM60 with Wypts](HM60%20with%20Wypts.gpx) | 102.2 | 63.5 | 2,047 | 2,112 | 14 |
+| [HM110 Usual Wypts](HM110%20Usual%20Wypts.gpx) | 176.7 | 109.8 | 3,292 | 3,256 | 26 |
+| [HM110 2027 wypts](HM110%202027%20wypts.gpx) | 180.2 | 112.0 | 3,312 | 3,346 | 23 |
+| [Hardmoors 160 Wypts](Hardmoors%20160%20Wypts.gpx) | 252.4 | 156.8 | 4,242 | 4,471 | 30 |
 
 ## How to use one
 
