@@ -66,6 +66,9 @@ Untick a run to leave it out without deleting it. If a run was warm, set its hea
 
 ## Getting a GPX route
 
+- **Ready-made:** the [courses folder](courses/) has some North of England routes with named waypoints.
+  They are unofficial and for pace planning, not navigation: please read the notes there.
+
 - **Race website:** many organisers publish one.
 - **Strava:** open a route and choose *Export GPX*.
 - **Garmin Connect:** open a course and export it as GPX.
