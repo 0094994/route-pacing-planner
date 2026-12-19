@@ -7,8 +7,9 @@ GPX routes with named waypoints, ready to use as starting points in Route Pacing
 These files are provided for **pace planning only**: to supply distance, elevation gain and loss, and
 waypoint names to the app.
 
-- **Unofficial.** They are not produced, checked or endorsed by any race organiser, and this project
-  is not affiliated with any of them. Event and route names are used only to identify the course.
+- **Unofficial copies.** These are not official race files and are not checked or endorsed by any
+  organiser, even where one started as an organiser's file. This project is not affiliated with any of
+  them. Event and route names are used only to identify the course.
 - **Routes change.** Reasonable effort has been made to check accuracy, but organisers may alter a
   route, checkpoint or finish at any time, and a file here may be out of date or wrong. Always check
   it against the organiser's current official route information, which takes precedence.
@@ -37,6 +38,10 @@ organiser's published figures.
 | [HM110 Usual Wypts](HM110%20Usual%20Wypts.gpx) | 176.7 | 109.8 | 3,292 | 3,256 | 26 |
 | [HM110 2027 wypts](HM110%202027%20wypts.gpx) | 180.2 | 112.0 | 3,312 | 3,346 | 23 |
 | [Hardmoors 160 Wypts](Hardmoors%20160%20Wypts.gpx) | 252.4 | 156.8 | 4,242 | 4,471 | 30 |
+
+- **HM110 2027:** based on the GPX listed on the race website, with waypoints added. It includes a
+  couple of places where the line has not snapped to the path.
+- **Lamplighter 40:** courtesy of Silverback Trails. The route may change for future years.
 
 ## How to use one
 
