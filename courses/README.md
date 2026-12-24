@@ -32,6 +32,7 @@ organiser's published figures.
 | [HM30 2026 wypts](HM30%202026%20wypts.gpx) | 51.1 | 31.7 | 642 | 636 | 6 |
 | [Lyke Wake Challenge Wypts](Lyke%20Wake%20Challenge%20Wypts.gpx) | 63.5 | 39.4 | 1,091 | 1,098 | 8 |
 | [Lamplighter 40 Wypts](Lamplighter%2040%20Wypts.gpx) | 65.8 | 40.9 | 1,453 | 1,456 | 17 |
+| [LIAD 2026 Wypts](LIAD%202026%20Wypts.gpx) | 77.6 | 48.2 | 3,276 | 3,411 | 5 |
 | [Round Rotherham Wypts](Round%20Rotherham%20Wypts.gpx) | 81.8 | 50.8 | 742 | 742 | 8 |
 | [HM55 with wypts](HM55%20with%20wypts.gpx) | 86.2 | 53.6 | 1,825 | 1,854 | 11 |
 | [HM60 with Wypts](HM60%20with%20Wypts.gpx) | 102.2 | 63.5 | 2,047 | 2,112 | 14 |
@@ -42,6 +43,7 @@ organiser's published figures.
 - **HM110 2027:** based on the GPX listed on the race website, with waypoints added. It includes a
   couple of places where the line has not snapped to the path.
 - **Lamplighter 40:** courtesy of Silverback Trails. The route may change for future years.
+- **LIAD 2026 (Lakes in a Day):** originally downloaded from the event page on the [Durty Events website](https://durtyevents.com/our-events/lakes-in-a-day-2027/). The original waypoints were cleaned up to leave only the start, the finish and the advertised aid station cut-offs (approximate positions).
 
 ## How to use one
 
