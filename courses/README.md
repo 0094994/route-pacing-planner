@@ -35,6 +35,7 @@ organiser's published figures.
 | [LIAD 2026 Wypts](LIAD%202026%20Wypts.gpx) | 77.6 | 48.2 | 3,276 | 3,411 | 5 |
 | [Round Rotherham Wypts](Round%20Rotherham%20Wypts.gpx) | 81.8 | 50.8 | 742 | 742 | 8 |
 | [HM55 with wypts](HM55%20with%20wypts.gpx) | 86.2 | 53.6 | 1,825 | 1,854 | 11 |
+| [Bob Graham Round Wypts](Bob%20Graham%20Round%20Wypts.gpx) | 100.9 | 62.7 | 7,464 | 7,463 | 50 |
 | [HM60 with Wypts](HM60%20with%20Wypts.gpx) | 102.2 | 63.5 | 2,047 | 2,112 | 14 |
 | [HM110 Usual Wypts](HM110%20Usual%20Wypts.gpx) | 176.7 | 109.8 | 3,292 | 3,256 | 26 |
 | [HM110 2027 wypts](HM110%202027%20wypts.gpx) | 180.2 | 112.0 | 3,312 | 3,346 | 23 |
