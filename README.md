@@ -4,6 +4,8 @@ A desktop tool for long trail races and runs. Give it a GPX route and some recen
 produces a split-by-split plan: time, pace, elapsed time and time of day at each checkpoint.
 It works entirely on your own computer, with no account and no network.
 
+**Prefer not to install anything?** [Use the web version](https://route-pacing-planner-web-based.streamlit.app). Uploaded files are processed on a hosting company's server, times of day are UK time, and runs aren't saved between visits.
+
 ## Installing on Windows
 
 Download `RoutePacingPlanner-Setup-<version>.exe` from the
