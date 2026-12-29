@@ -72,18 +72,26 @@ def _tcx_samples(data):
                    (float(lat), float(lon)) if lat and lon else None)
 
 
-def _gpx_samples(data):
+def _gpx_segments(data):
+    """One list per continuous recording, with distance cumulative across the activity."""
     doc = gpxpy.parse(data.decode("utf-8-sig"))
-    total, last = 0.0, None
-    for p in (p for t in doc.tracks for s in t.segments for p in s.points):
-        if last is not None:
-            total += haversine_distance(last.latitude, last.longitude, p.latitude, p.longitude)
-        last = p
-        if p.time is not None:
-            yield p.time, total, p.elevation, (p.latitude, p.longitude)
+    total = 0.0
+    for seg in (s for track in doc.tracks for s in track.segments):
+        rows, last = [], None
+        for p in seg.points:
+            if last is None and p.time is None:
+                continue
+            if last is not None:
+                total += haversine_distance(last.latitude, last.longitude, p.latitude, p.longitude)
+            last = p
+            if p.time is not None:
+                rows.append((p.time, total, p.elevation, (p.latitude, p.longitude)))
+        if rows:
+            total = rows[-1][1]      # exclude any untimed tail, but keep points between timestamps
+            yield rows
 
 
-_READERS = {".fit": _fit_samples, ".tcx": _tcx_samples, ".gpx": _gpx_samples}
+_READERS = {".fit": _fit_samples, ".tcx": _tcx_samples}
 
 
 def _unzip(path):
@@ -106,18 +114,23 @@ def load_activity(path):
     try:
         if suffix == ".zip":
             suffix, data = _unzip(path)
-        elif suffix in _READERS:
+        elif suffix in TYPES:
             data = path.read_bytes()
         else:
             raise ActivityError(f"{path.name}: use a .fit, .tcx, .gpx or .zip file.")
-        samples = list(_READERS[suffix](data))
+        segments = None
+        if suffix == ".gpx":
+            segments = list(_gpx_segments(data))
+            samples = [s for segment in segments for s in segment]
+        else:
+            samples = list(_READERS[suffix](data))
     except ActivityError:
         raise
     except OSError as e:
         raise ActivityError(f"Could not open {path.name}: {e.strerror}") from e
     except Exception as e:  # each parser raises its own unrelated types
         raise ActivityError(f"{path.name} is damaged or not a valid {suffix} activity.") from e
-    return summarise(path.name, samples)
+    return summarise(path.name, samples, segments=segments)
 
 
 def _darkness(samples):
@@ -207,24 +220,36 @@ def _moving_seconds(samples):
     return moving
 
 
-def rough_fade(samples):
-    """How much this run slowed per km, as a share of its starting pace: the slope of
-    effort pace over 5 km blocks. None if the run is too short to say. One run is noisy
-    (stops, mud and heat all look like fade), so it is only ever shown, not used."""
+def _profile(samples):
     s = [x for x in samples if x[2] is not None]
-    if len(s) < 2:
-        return None
+    if not s:
+        return [], [], [], []
     km = [(x[1] - s[0][1]) / 1000.0 for x in s]
-    gain, _ = cumulative_climb(smooth([x[2] for x in s], km))
-    blocks, i0 = [], 0
+    gain, loss = cumulative_climb(smooth([x[2] for x in s], km))
+    return s, km, gain, loss
+
+
+def _fade_blocks(s, km, gain, offset):
+    i0 = 0
     for i in range(1, len(s)):
         if km[i] - km[i0] >= FADE_BLOCK_KM or i == len(s) - 1:
             d = km[i] - km[i0]
             if d > FADE_BLOCK_KM / 2:
                 climb = gain[i] - gain[i0]
                 pace = _moving_seconds(s[i0:i + 1]) / effort_km(d, climb) / steep_factor(climb / d)
-                blocks.append(((km[i] + km[i0]) / 2, pace, d))
+                yield offset + (km[i] + km[i0]) / 2, pace, d
             i0 = i
+
+
+def rough_fade(samples):
+    s, km, gain, _ = _profile(samples)
+    return _fade(list(_fade_blocks(s, km, gain, 0)))
+
+
+def _fade(blocks):
+    """How much this run slowed per km, as a share of its starting pace: the slope of
+    effort pace over 5 km blocks. None if the run is too short to say. One run is noisy
+    (stops, mud and heat all look like fade), so it is only ever shown, not used."""
     if len(blocks) < 4:
         return None
     total = sum(w for _, _, w in blocks)
@@ -236,7 +261,8 @@ def rough_fade(samples):
     return slope / fresh if fresh > 0 else None
 
 
-def summarise(name, samples):
+def summarise(name, samples, *, segments=None):
+    """Optional GPX segments partition the samples, which already have cumulative distances."""
     manual = "Enter its time, distance and climb by hand instead."
     if len(samples) < 2:
         raise ActivityError(f"{name} has no timed track points (is it a route rather than a run?). {manual}")
@@ -246,14 +272,21 @@ def summarise(name, samples):
     if sum(s[2] is not None for s in with_dist) < len(with_dist) / 2:
         raise ActivityError(f"{name} has no elevation data. {manual}")
 
-    moving = _moving_seconds(with_dist)
-    have_ele = [s for s in with_dist if s[2] is not None]
-    km = [(s[1] - with_dist[0][1]) / 1000.0 for s in have_ele]
-    gain, loss = cumulative_climb(smooth([s[2] for s in have_ele], km))
+    # Do not bridge a recording gap with a speed window or an artificial climb.
+    moving = gain = loss = 0.0
+    origin = next(s[1] for s in with_dist if s[2] is not None)
+    blocks = []
+    for segment in segments or [with_dist]:
+        moving += _moving_seconds(segment)
+        s, km, up, down = _profile(segment)
+        if s:
+            gain += up[-1]
+            loss += down[-1]
+            blocks.extend(_fade_blocks(s, km, up, (s[0][1] - origin) / 1000.0))
     dist = (with_dist[-1][1] - with_dist[0][1]) / 1000.0
     out = Activity(name, samples[0][0], moving, (samples[-1][0] - samples[0][0]).total_seconds(),
-                   dist, gain[-1], loss[-1], *_darkness(with_dist),
-                   _afternoon_share(with_dist), rough_fade(with_dist))
+                   dist, gain, loss, *_darkness(with_dist),
+                   _afternoon_share(with_dist), _fade(blocks))
     pace = moving / dist / 60 if dist else 0
     if not 3.0 <= pace <= 25.0:
         out.warnings.append(f"A moving pace of {pace:.1f} min/km ({pace * 1.609344:.1f} min/mile) is unusual for a run. Check the file.")
