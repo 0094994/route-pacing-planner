@@ -70,6 +70,40 @@ def test_gpx_with_times(tmp_path):
     assert (a.dist_km, a.moving_s) == (pytest.approx(3.0, abs=0.01), 1000)
 
 
+@pytest.mark.parametrize("split", ["", "</trk><trk>"], ids=["segments", "tracks"])
+def test_gpx_breaks_do_not_add_distance_climb_or_moving_time(tmp_path, split):
+    def segment(start, seconds, altitude):
+        pts = "".join(f'<trkpt lat="{north(start + i * 30):.8f}" lon="0"><ele>{altitude}</ele>'
+                      f'<time>{stamp(seconds + i * 10)}</time></trkpt>' for i in range(401))
+        return f"<trkseg>{pts}</trkseg>"
+
+    # Two 12 km recordings. The recorder was off during a 20 minute transfer.
+    p = tmp_path / "two.gpx"
+    p.write_text('<gpx version="1.1" creator="t"><trk>' + segment(0, 0, 100)
+                 + split + segment(24000, 5200, 500) + "</trk></gpx>")
+    a = load_activity(p)
+    assert a.dist_km == pytest.approx(24, abs=0.01)
+    assert a.elapsed_s == 9200
+    assert a.moving_s == 8000
+    assert a.gain_m == a.loss_m == 0
+    assert a.fade == pytest.approx(0, abs=1e-6)
+
+
+def test_gpx_short_segments_do_not_count_the_pause(tmp_path):
+    # Even without a position change the moving-time window must restart.
+    def segment(t, start, height):
+        return (f'<trkseg><trkpt lat="{north(start)}" lon="0"><ele>{height}</ele><time>{stamp(t)}</time></trkpt>'
+                f'<trkpt lat="{north(start + 6)}" lon="0"><ele>{height}</ele><time>{stamp(t+2)}</time></trkpt></trkseg>')
+
+    p = tmp_path / "short.gpx"
+    p.write_text('<gpx version="1.1" creator="t"><trk>' + segment(0, 0, 100)
+                 + "<trkseg/>" + segment(12, 6, 50) + "</trk></gpx>")
+    a = load_activity(p)
+    assert a.moving_s == 4
+    assert a.elapsed_s == 14
+    assert a.loss_m == 0
+
+
 def test_refusals(tmp_path):
     with pytest.raises(ActivityError, match="route rather than a run"):
         load_activity(write_gpx(tmp_path / "route.gpx", [(0, 100), (100, 100)]))
@@ -114,3 +148,5 @@ def test_rough_fade():
         t += 3.6 * (1 + 0.01 * i / 100)
     assert rough_fade(samples) == pytest.approx(0.01, rel=0.05)
     assert rough_fade(samples[:1200]) is None   # too short to say
+    partial = [(t, d, None if d < 3000 else h, p) for t, d, h, p in samples]
+    assert summarise("run", partial).fade == pytest.approx(rough_fade(partial))
