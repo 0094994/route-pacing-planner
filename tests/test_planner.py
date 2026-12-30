@@ -1,4 +1,6 @@
 import csv
+from datetime import date, datetime, timezone
+
 import pytest
 
 from route_pacing_planner import planner
@@ -32,10 +34,13 @@ def test_eta_is_time_of_day():
 def test_date_and_time_add_night(gpx):
     route = load_route(gpx)
     parts, _ = planner.split(route, "interval", "5")
-    day = planner.parse_date("21/12/2027")
-    assert day == planner.parse_date("2027-12-21")
-    plain = planner.build(route, parts, RUNS, start_s=23 * 3600)
-    night = planner.build(route, parts, RUNS, start_s=23 * 3600, start_date=day)
+    assert planner.parse_date("21/12/2027") == planner.parse_date("2027-12-21") == date(2027, 12, 21)
+    # Start times are read in this computer's time zone. Choose the one that is 23:00 UTC, which is dark
+    # at the test route, so the test does not depend on where it is run.
+    local = datetime(2027, 12, 21, 23, tzinfo=timezone.utc).astimezone()
+    day, start_s = local.date(), local.hour * 3600 + local.minute * 60
+    plain = planner.build(route, parts, RUNS, start_s=start_s)
+    night = planner.build(route, parts, RUNS, start_s=start_s, start_date=day)
     assert planner.NO_NIGHT in plain.warnings and planner.NO_NIGHT not in night.warnings
     assert night.legs[-1].arrive_s > plain.legs[-1].arrive_s
     assert [r[9] for r in planner.rows(night)][0] == "5.0"
